@@ -1,4 +1,4 @@
-# service.chronicle.audiobookshelf.scrobbler
+# Chronicle.Service.Scrobbler.Audiobookshelf
 
 A standalone Python service that scrobbles [AudiobookShelf](https://www.audiobookshelf.org/)
 listening progress to [Chronicle](https://github.com/thegoddamnbeckster/Chronicle).
@@ -65,8 +65,8 @@ python service.py --config /etc/chronicle/abs-scrobbler.ini
 ## Running as a Windows Service (NSSM)
 
 ```powershell
-nssm install ChronicleAbsScrobbler "C:\Python311\python.exe" "W:\Scripts\service.chronicle.audiobookshelf.scrobbler\service.py"
-nssm set ChronicleAbsScrobbler AppDirectory "W:\Scripts\service.chronicle.audiobookshelf.scrobbler"
+nssm install ChronicleAbsScrobbler "C:\Python311\python.exe" "W:\Scripts\Chronicle.Service.Scrobbler.Audiobookshelf\service.py"
+nssm set ChronicleAbsScrobbler AppDirectory "W:\Scripts\Chronicle.Service.Scrobbler.Audiobookshelf"
 nssm start ChronicleAbsScrobbler
 ```
 
@@ -78,8 +78,8 @@ Description=Chronicle AudiobookShelf Scrobbler
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 /opt/service.chronicle.audiobookshelf.scrobbler/service.py
-WorkingDirectory=/opt/service.chronicle.audiobookshelf.scrobbler
+ExecStart=/usr/bin/python3 /opt/Chronicle.Service.Scrobbler.Audiobookshelf/service.py
+WorkingDirectory=/opt/Chronicle.Service.Scrobbler.Audiobookshelf
 Restart=on-failure
 
 [Install]
@@ -117,7 +117,7 @@ WantedBy=multi-user.target
 ## File structure
 
 ```
-service.chronicle.audiobookshelf.scrobbler/
+Chronicle.Service.Scrobbler.Audiobookshelf/
 ├── service.py              # Entry point
 ├── config.ini.example      # Configuration template
 ├── requirements.txt        # (empty — stdlib only)
@@ -138,6 +138,6 @@ service.chronicle.audiobookshelf.scrobbler/
 
 ## See also
 
-- [`service.chronicle.kodi.scrobbler`](../service.chronicle.kodi.scrobbler/) — Kodi addon counterpart
+- [`Chronicle.Service.Scrobbler.Kodi`](../Chronicle.Service.Scrobbler.Kodi/) — Kodi addon counterpart
 - [Chronicle API docs](../Chronicle/docs/API_SPECIFICATION.md)
 - [AudiobookShelf API](https://api.audiobookshelf.org/)
