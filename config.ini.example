@@ -1,0 +1,37 @@
+# Chronicle AudiobookShelf Scrobbler — configuration
+# Copy this file to config.ini and fill in your values.
+# Lines beginning with # are comments.
+
+[chronicle]
+# Base URL of your Chronicle instance
+url = http://localhost:8080
+# Chronicle API key (Settings → API Keys in Chronicle UI)
+api_key = chr_live_your_api_key_here
+
+[audiobookshelf]
+# Base URL of your AudiobookShelf instance
+url = http://localhost:13378
+# ABS API token — find it in ABS → Settings → Users → (your user) → API Token
+token = your_abs_api_token_here
+# ABS username (optional — only required for user-scoped API queries)
+# username = your_abs_username
+
+[scrobbler]
+# Port the webhook HTTP listener runs on.
+# Configure ABS to POST to: http://<this-host>:<webhook_port>/webhook
+webhook_port = 9876
+
+# Set to true to also poll the ABS open-sessions API periodically.
+# Useful if webhooks are unreliable or as a safety net for missed events.
+polling_enabled = false
+poll_interval = 30
+
+# Mark an item as 'finished' when progress crosses this fraction (0.0–1.0).
+# Mirrors Kodi scrobbler behaviour: 0.80 = 80% listened.
+watched_threshold = 0.80
+
+# Minimum seconds between scrobble updates (Rule 1 — timed interval).
+min_scrobble_interval = 30
+
+# Log verbosity: DEBUG | INFO | WARNING | ERROR
+log_level = INFO
