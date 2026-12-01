@@ -26,9 +26,10 @@ webhook_port = 9876
 polling_enabled = false
 poll_interval = 30
 
-# Mark an item as 'finished' when progress crosses this fraction (0.0–1.0).
-# Mirrors Kodi scrobbler behaviour: 0.80 = 80% listened.
-watched_threshold = 0.80
+# Count an item as finished when progress reaches this fraction (up to 1.0).
+# 0.98 = 98% listened. It is sent to Chronicle with every report, so it
+# applies to Audiobookshelf only.
+watched_threshold = 0.98
 
 # Minimum seconds between scrobble updates (Rule 1 — timed interval).
 min_scrobble_interval = 30

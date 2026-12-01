@@ -69,12 +69,16 @@ def main() -> None:
 
             if etype == 'session_end':
                 # Item finished — send a final 100 % scrobble then close session
-                payload = media.to_scrobble_payload()
+                payload = media.to_scrobble_payload(config.watched_threshold)
                 tracker.end_session()
             elif tracker.should_scrobble(media, now):
-                payload = media.to_scrobble_payload()
+                payload = media.to_scrobble_payload(config.watched_threshold)
             else:
                 return  # no scrobble due yet
+
+        if payload is None:
+            log.debug('Not reported: {0}'.format(media.media_type))
+            return
 
         ok = client.scrobble(payload)
         if ok:

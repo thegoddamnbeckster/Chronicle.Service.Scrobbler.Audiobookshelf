@@ -17,7 +17,7 @@ same three-rule scrobble logic as the Kodi scrobbler:
 |------|---------|
 | **Interval** | Scrobble every N seconds (default: 30) |
 | **Delta** | Scrobble immediately on a large progress jump ≥ 5 % (seeks, chapter skips) |
-| **Threshold** | Fire once when progress passes the watched threshold (default: 80 %) |
+| **Threshold** | Fire once when progress passes the watched threshold (default: 98 %) |
 
 An optional **polling mode** queries the ABS open-sessions API periodically
 as a fallback for environments where webhooks are unreliable.
@@ -99,7 +99,7 @@ WantedBy=multi-user.target
 | `scrobbler` | `webhook_port` | `9876` | Webhook listener port |
 | `scrobbler` | `polling_enabled` | `false` | Enable polling fallback |
 | `scrobbler` | `poll_interval` | `30` | Polling interval (seconds) |
-| `scrobbler` | `watched_threshold` | `0.80` | Progress fraction for "finished" |
+| `scrobbler` | `watched_threshold` | `0.98` | Progress fraction for "finished", sent to Chronicle with every report |
 | `scrobbler` | `min_scrobble_interval` | `30` | Min seconds between scrobbles |
 | `scrobbler` | `log_level` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR` |
 
@@ -109,8 +109,8 @@ WantedBy=multi-user.target
 
 | ABS media type | Chronicle media type |
 |----------------|----------------------|
-| `book` | `audiobook` |
-| `podcast` + episode | `podcast_episode` |
+| `book` | `audiobooks` |
+| `podcast` + episode | not reported: Chronicle has no podcast type |
 
 ---
 

@@ -7,7 +7,7 @@ Mirrors the three-rule logic from the Kodi scrobbler:
   Rule 2 — Seek / delta    : scrobble immediately when progress jumps ≥ 5 %
                              (catches seeks and chapter skips).
   Rule 3 — Watched threshold: fire exactly once when progress crosses the
-                             configured threshold (default 80 %).
+                             configured threshold (default 98 %).
 """
 
 import time

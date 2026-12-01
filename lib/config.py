@@ -9,6 +9,8 @@ start even with a minimal config file.
 import configparser
 import os
 
+DEFAULT_WATCHED_THRESHOLD = 0.98
+
 _DEFAULT_CONFIG = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     'config.ini',
@@ -64,7 +66,16 @@ class Config:
 
     @property
     def watched_threshold(self) -> float:
-        return self._cfg.getfloat('scrobbler', 'watched_threshold', fallback=0.80)
+        """Fraction listened (up to 1.0) at which an item counts as finished. It goes
+        to Chronicle with every report. A percentage such as 98 is read as 0.98."""
+        try:
+            value = self._cfg.getfloat('scrobbler', 'watched_threshold',
+                                       fallback=DEFAULT_WATCHED_THRESHOLD)
+        except ValueError:
+            return DEFAULT_WATCHED_THRESHOLD
+        if 1 < value <= 100:
+            value /= 100
+        return value if 0.01 <= value <= 1 else DEFAULT_WATCHED_THRESHOLD
 
     @property
     def min_scrobble_interval(self) -> int:
