@@ -80,7 +80,10 @@ def main() -> None:
             log.debug('Not reported: {0}'.format(media.media_type))
             return
 
-        ok = client.scrobble(payload)
+        # A finished book, or one past the watched threshold, is kept and sent again if Chronicle cannot take it now;
+        # a progress report is not, as the next one supersedes it.
+        final = etype == 'session_end' or media.progress >= config.watched_threshold
+        ok = client.scrobble(payload, keep_if_failed=final)
         if ok:
             with lock:
                 if tracker.has_session:
@@ -96,6 +99,16 @@ def main() -> None:
     server_thread.start()
     log.info('Webhook server listening on port {0}'.format(config.webhook_port))
 
+    # ── kept reports ─────────────────────────────────────────────────────────
+    def retry_loop() -> None:
+        while not stop_event.wait(60):
+            if client.pending_count:
+                try:
+                    client.retry_pending()
+                except Exception as exc:
+                    log.error('Retry error: {0}'.format(exc))
+
+    threading.Thread(target=retry_loop, name='ABS-Retry', daemon=True).start()
     # ── optional polling ─────────────────────────────────────────────────────
     if config.polling_enabled:
         poll_interval = config.poll_interval
